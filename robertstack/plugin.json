@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "robertstack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Robert's finance-team workflows for Grok Bot: short Manglish reports and safe, OK-before-post habits.",
   "author": {
     "name": "Robert Cham"
