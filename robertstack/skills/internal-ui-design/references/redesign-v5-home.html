@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today · RunningMen AP</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','ui-sans-serif','system-ui','sans-serif']},colors:{ink:'#1A1919',ink2:'#5F5B58',ink3:'#8A8581',sand:'#F7F6F4',line:'#E8E5E1',line2:'#D6D2CD',lime:'#E4F222',limetext:'#4F5A00'}}}}</script>
+<style>
+ html,body{background:#fff;color:#1A1919;-webkit-font-smoothing:antialiased}
+ body{font-family:'Inter',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';font-size:14px;line-height:1.5}
+ .num{font-variant-numeric:tabular-nums;letter-spacing:-0.005em}
+ .display{letter-spacing:-0.025em}
+ .side-bg{background:#F5F4F1}
+ .nav-i{height:40px}
+ .pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;height:26px;padding:0 11px 0 9px;border-radius:999px;font-size:13px;font-weight:500;line-height:1;border:1px solid transparent}
+ .pill .dot{width:6px;height:6px;border-radius:999px}
+ .p-draft{background:#F3F1EE;color:#5F5B58;border-color:#E4E0DB}.p-draft .dot{background:#9A9590}
+ .p-pending{background:#FFF6E3;color:#8A5A00;border-color:#F3DFB0}.p-pending .dot{background:#E0A020}
+ .p-approved{background:#EDF3FC;color:#2B5699;border-color:#D3E0F5}.p-approved .dot{background:#4F80CC}
+ .p-posted{background:#E4F222;color:#1A1919;border-color:#D3E21A}.p-posted .dot{background:#1A1919}
+ .p-rejected{background:#FCEEEC;color:#A8332A;border-color:#F3D3CE}.p-rejected .dot{background:#D8503F}
+ .btn{height:40px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+ .btn-approve{background:#1A1919;color:#fff}
+ .btn-post{background:#fff;color:#1A1919;border:1px solid #1A1919}
+ .btn-post[disabled]{color:#B3AEA9;border-color:#E1DDD8;background:#FBFAF9}
+ .btn-ghost{background:#fff;color:#3A3734;border:1px solid #E1DDD8}
+ .no-scrollbar::-webkit-scrollbar{display:none}
+
+ .pill{height:28px;font-size:13.5px;padding:0 12px;background:#F3F1EE;color:#5F5B58;border-color:transparent}
+ .pill .dot{display:none}
+ .p-posted{background:#E4F222;color:#1A1919}
+ .p-rejected{background:#F3F1EE;color:#A8332A}
+
+ .stat{position:relative;display:block;margin:-16px -20px;padding:16px 20px;border-radius:14px;transition:background .15s}
+ .stat:hover,.stat.hover{background:#F7F6F4}
+ .stat .arr{opacity:0;transform:translate(-4px,4px);transition:all .15s}
+ .stat:hover .arr,.stat.hover .arr{opacity:1;transform:none}
+ .p-topost{background:#EDF3FC;color:#2B5699}
+ .btn-solid{background:#1A1919;color:#fff}
+ .btn-solid[disabled]{background:#EFEDEA;color:#A9A49F}
+</style></head>
+<body class="flex min-h-screen">
+<aside class="side-bg w-[232px] shrink-0 border-r border-line px-3 py-6 flex flex-col sticky top-0 h-screen">
+  <div class="flex items-center gap-2.5 px-1.5">
+    <div class="w-8 h-8 rounded-[8px] bg-ink text-lime flex items-center justify-center text-[12px] font-semibold tracking-tight">RM</div>
+    <div class="text-[15px] font-semibold leading-tight">RunningMen AP</div>
+  </div>
+  <button class="mt-6 ml-1.5 h-8 flex items-center gap-2 text-[13.5px] text-ink2 self-start">
+    <span>Wow Factory</span><svg class="w-3.5 h-3.5 text-ink3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <nav class="mt-6 flex flex-col gap-1">
+<a class="nav-i flex items-center gap-3 px-3 rounded-[8px] bg-white text-ink font-medium shadow-[0_0_0_1px_#E8E5E1]"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
+<a class="nav-i flex items-center gap-3 px-3 rounded-[8px] text-ink2"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Bills</span></a>
+<a class="nav-i flex items-center gap-3 px-3 rounded-[8px] text-ink2"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Payments</span></a>
+<a class="nav-i flex items-center gap-3 px-3 rounded-[8px] text-ink2"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg><span>Suppliers</span></a>
+<a class="nav-i flex items-center gap-3 px-3 rounded-[8px] text-ink2"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Reports</span></a>
+<a class="nav-i flex items-center gap-3 px-3 rounded-[8px] text-ink2 mt-6"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></a>
+  </nav>
+  <div class="mt-auto px-1.5 flex items-center gap-2.5">
+    <div class="w-8 h-8 rounded-full bg-ink text-lime flex items-center justify-center text-[11px] font-semibold">RC</div>
+    <div class="text-[13.5px] font-medium truncate">Robert Cham</div>
+  </div>
+</aside>
+
+<main class="flex-1 min-w-0"><div class="px-12 pt-10">
+  <div class="flex items-center justify-between">
+    <h1 class="display text-[36px] leading-[1.15] font-semibold">Good evening, Robert</h1>
+    <div class="flex items-center gap-6">
+  <button class="w-10 h-10 inline-flex items-center justify-center text-ink2"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="btn bg-lime text-ink font-semibold"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload bill</button>
+</div>
+  </div>
+
+  <div class="mt-14 grid grid-cols-4 gap-10 px-5">
+    <a href="#" class="stat hover">
+  <div class="flex items-center gap-2 text-[15px] font-medium text-ink2"><span>To approve</span><span class="arr text-ink3"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+  <div class="mt-4 display text-[52px] leading-none font-semibold num text-ink">4</div>
+  <div class="mt-3 text-[15px] text-ink3 num">RM 31,765.00</div>
+</a>
+    <a href="#" class="stat ">
+  <div class="flex items-center gap-2 text-[15px] font-medium text-ink2"><span>To post</span><span class="arr text-ink3"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+  <div class="mt-4 display text-[52px] leading-none font-semibold num text-ink">3</div>
+  <div class="mt-3 text-[15px] text-ink3 num">RM 9,310.80</div>
+</a>
+    <a href="#" class="stat ">
+  <div class="flex items-center gap-2 text-[15px] font-medium text-ink2"><span>Due this week</span><span class="arr text-ink3"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+  <div class="mt-4 display text-[52px] leading-none font-semibold num text-ink">5</div>
+  <div class="mt-3 text-[15px] text-ink3 num">RM 22,140.00</div>
+</a>
+    <a href="#" class="stat ">
+  <div class="flex items-center gap-2 text-[15px] font-medium text-[#9A6700]"><span>Suppliers to confirm</span><span class="arr text-[#B0853A]"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+  <div class="mt-4 display text-[52px] leading-none font-semibold num text-[#9A6700]">7</div>
+  <div class="mt-3 text-[15px] text-ink3 num">RM 14,820.00</div>
+</a>
+  </div>
+
+  <div class="mt-7 px-5">
+    <a href="#" class="inline-flex items-center gap-2 text-[14px] font-medium text-[#C0392B]">
+      <span class="w-2 h-2 rounded-full bg-[#D8503F]"></span>2 bills overdue · RM 6,200
+    </a>
+  </div>
+
+  <div class="mt-14 px-5">
+    <h2 class="text-[15px] font-medium text-ink2">Recent activity</h2>
+    <div class="mt-2">
+      <div class="h-[60px] flex items-center gap-6">
+  <div class="flex-1 min-w-0 flex items-center gap-3 text-[15px]"><span class="truncate">Pengurusan Air Selangor bill received</span></div>
+  <span class="text-[13.5px] text-ink3 w-[96px] text-right num">4 min ago</span>
+</div>
+      <div class="h-[60px] flex items-center gap-6">
+  <div class="flex-1 min-w-0 flex items-center gap-3 text-[15px]"><span class="truncate">Maxis Business posted to Bukku</span><span class="pill p-posted">Posted</span></div>
+  <span class="text-[13.5px] text-ink3 w-[96px] text-right num">1 hr ago</span>
+</div>
+      <div class="h-[60px] flex items-center gap-6">
+  <div class="flex-1 min-w-0 flex items-center gap-3 text-[15px]"><span class="truncate">Thyme Kitchen Supplies link confirmed</span></div>
+  <span class="text-[13.5px] text-ink3 w-[96px] text-right num">2 hr ago</span>
+</div>
+      <div class="h-[60px] flex items-center gap-6">
+  <div class="flex-1 min-w-0 flex items-center gap-3 text-[15px]"><span class="truncate">5 payments scheduled for Fri 11 Dec</span></div>
+  <span class="text-[13.5px] text-ink3 w-[96px] text-right num">3 hr ago</span>
+</div>
+    </div>
+  </div>
+</div></main></body></html>
