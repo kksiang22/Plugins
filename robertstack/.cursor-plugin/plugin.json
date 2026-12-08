@@ -1,7 +1,7 @@
 {
 	"name": "robertstack",
 	"displayName": "robertstack",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Robert's finance-team workflows for Grok Bot: short Manglish reports and safe, OK-before-post habits.",
 	"author": {
 		"name": "Robert Cham"
